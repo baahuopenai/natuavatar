@@ -362,6 +362,7 @@ export function buildChest() {
     panel.visible = true;
     lagL.reset();
     lagR.reset();
+    bindTeeNow(); // the shirt binding needs the shells, which exist from here on
   }
 
   function panelTintHex() {
@@ -374,8 +375,19 @@ export function buildChest() {
   }
 
   // ---- tee binding (mode 'tee') ------------------------------------------
-  function bindTee(teeMesh) {
-    teeGeometry = teeMesh.geometry;
+  // The shirt's own vertices are bound the moment the rest shells exist —
+  // bindTee() only registers the mesh, bind() does the actual work, so
+  // calling bindTee() at boot (before the first bind) is safe.
+  let teeMeshPending = null;
+
+  function bindTee(mesh) {
+    teeMeshPending = mesh;
+    teeBindings = null;
+  }
+
+  function bindTeeNow() {
+    if (!teeMeshPending || !shellL || !shellR) return;
+    teeGeometry = teeMeshPending.geometry;
     const pos = teeGeometry.attributes.position;
     teeBase = Float32Array.from(pos.array);
     teeBindings = [];

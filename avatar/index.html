@@ -239,6 +239,24 @@
     <span>building the face</span>
   </div>
 
+  <script>
+    // Boot watchdog: if any module fails to load or evaluate, say so in the
+    // loader instead of leaving it spinning forever.
+    (function () {
+      const loader = document.getElementById('loader');
+      const text = loader ? loader.querySelector('span') : null;
+      function fail(message) {
+        if (!text || loader.classList.contains('gone')) return;
+        text.textContent = 'boot error: ' + message + ' — see the browser console';
+        text.style.cssText = 'text-transform:none;letter-spacing:0;color:#ff9d8a;';
+      }
+      window.addEventListener('error', (e) => fail(e.message || 'unknown error'));
+      window.addEventListener('unhandledrejection', (e) => {
+        const r = e.reason;
+        fail((r && (r.message || String(r))) || 'unhandled rejection');
+      });
+    })();
+  </script>
   <script type="importmap">
   { "imports": { "three": "./vendor/three.module.js" } }
   </script>
