@@ -37,7 +37,8 @@ implementations agree to 1e-9.
 ```bash
 # 1. The web studio (everything runs locally, nothing downloads at runtime
 #    except the coefficient files from this same folder)
-python3 -m http.server 8123 --bind 0.0.0.0 --directory avatar
+# or, with no-store caching + client-error beacon logging:
+python3 avatar/serve.py 8123
 # open http://localhost:8123
 
 # 2. The Python engine (optional, for baking and validation)

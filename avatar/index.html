@@ -241,7 +241,8 @@
 
   <script>
     // Boot watchdog: if any module fails to load or evaluate, say so in the
-    // loader instead of leaving it spinning forever.
+    // loader and beacon the message back to the studio server, whose log the
+    // operator can read (GET /__err?m=...).
     (function () {
       const loader = document.getElementById('loader');
       const text = loader ? loader.querySelector('span') : null;
@@ -249,6 +250,10 @@
         if (!text || loader.classList.contains('gone')) return;
         text.textContent = 'boot error: ' + message + ' — see the browser console';
         text.style.cssText = 'text-transform:none;letter-spacing:0;color:#ff9d8a;';
+        try {
+          new Image().src = '/__err?m=' + encodeURIComponent(message)
+            + '&at=' + encodeURIComponent(location.href);
+        } catch (e) { /* the beacon is best-effort only */ }
       }
       window.addEventListener('error', (e) => fail(e.message || 'unknown error'));
       window.addEventListener('unhandledrejection', (e) => {
