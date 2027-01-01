@@ -1,7 +1,7 @@
 // Procedural canvas textures. Nothing is loaded from the network, so the scene
 // works offline and on a phone.
 import * as THREE from 'three';
-import { makeCanvas, mulberry32, blob, clamp } from './util.js';
+import { makeCanvas, mulberry32, blob, clamp } from './util.js?v=r3-2027-01-01';
 
 function tex(canvas, repeat = 1, srgb = false) {
   const t = new THREE.CanvasTexture(canvas);

@@ -246,16 +246,21 @@
     (function () {
       const loader = document.getElementById('loader');
       const text = loader ? loader.querySelector('span') : null;
-      function fail(message) {
+      function fail(message, at) {
         if (!text || loader.classList.contains('gone')) return;
         text.textContent = 'boot error: ' + message + ' — see the browser console';
         text.style.cssText = 'text-transform:none;letter-spacing:0;color:#ff9d8a;';
         try {
           new Image().src = '/__err?m=' + encodeURIComponent(message)
-            + '&at=' + encodeURIComponent(location.href);
+            + '&at=' + encodeURIComponent(at || location.pathname);
         } catch (e) { /* the beacon is best-effort only */ }
       }
-      window.addEventListener('error', (e) => fail(e.message || 'unknown error'));
+      window.addEventListener('error', (e) => {
+        const where = e.filename
+          ? e.filename.split('/').pop() + (e.lineno ? ':' + e.lineno : '')
+          : null;
+        fail(e.message || 'unknown error', where);
+      });
       window.addEventListener('unhandledrejection', (e) => {
         const r = e.reason;
         fail((r && (r.message || String(r))) || 'unhandled rejection');
@@ -263,8 +268,8 @@
     })();
   </script>
   <script type="importmap">
-  { "imports": { "three": "./vendor/three.module.js" } }
+  { "imports": { "three": "./vendor/three.module.js?v=r3-2027-01-01" } }
   </script>
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/main.js?v=r3-2027-01-01"></script>
 </body>
 </html>

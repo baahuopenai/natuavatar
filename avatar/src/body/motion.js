@@ -8,7 +8,7 @@
 //
 // Pure arrays in SI units (metres, seconds, radians); no three.js here.
 
-import { armSwing, driveFromPoses } from '../natupy/drive.js';
+import { armSwing, driveFromPoses } from '../natupy/drive.js?v=r3-2027-01-01';
 
 const TAU = Math.PI * 2;
 

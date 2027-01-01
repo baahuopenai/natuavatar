@@ -1,6 +1,6 @@
 // Clothing and jewellery: the dusty-rose tee and the silver jhumka earrings.
 import * as THREE from 'three';
-import { fabricTexture } from './textures.js';
+import { fabricTexture } from './textures.js?v=r3-2027-01-01';
 
 const TAU = Math.PI * 2;
 

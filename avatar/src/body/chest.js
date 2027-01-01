@@ -17,8 +17,8 @@
 // (RY 0.905 units ≈ 0.116 m → 7.8 units per metre). The thorax origin sits on
 // the trunk midline so that the standing tip N3 lands on the bust apex.
 import * as THREE from 'three';
-import { teeSurfacePoint } from '../outfit.js';
-import { POINTS } from '../natupy/model.js';
+import { teeSurfacePoint } from '../outfit.js?v=r3-2027-01-01';
+import { POINTS } from '../natupy/model.js?v=r3-2027-01-01';
 
 export const SCALE = 7.8;                    // avatar units per metre
 export const THORAX_ORIGIN = [0, -1.315, -0.22]; // bust-space origin of the thorax frame

@@ -9,18 +9,18 @@
 // pointer, blinks, and the panel switches hair, top colour, lighting, framing
 // and jhumkas.
 import * as THREE from 'three';
-import { OrbitControls } from '../vendor/OrbitControls.js';
-import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
-import { buildHead } from './head.js';
-import { buildEyes } from './eyes.js';
-import { buildHair } from './hair.js';
-import { buildTee, buildJhumka } from './outfit.js';
-import { backdropTexture } from './textures.js';
-import { SwayModel, VOLUMES_ML, CONDITIONS } from './natupy/model.js';
-import { DriveTracker } from './natupy/drive.js';
-import { MotionRig, ACTIVITIES, activityPlan } from './body/motion.js';
-import { buildChest, SCALE, THORAX_ORIGIN } from './body/chest.js';
-import { Trace } from './ui/trace.js';
+import { OrbitControls } from '../vendor/OrbitControls.js?v=r3-2027-01-01';
+import { RoomEnvironment } from '../vendor/RoomEnvironment.js?v=r3-2027-01-01';
+import { buildHead } from './head.js?v=r3-2027-01-01';
+import { buildEyes } from './eyes.js?v=r3-2027-01-01';
+import { buildHair } from './hair.js?v=r3-2027-01-01';
+import { buildTee, buildJhumka } from './outfit.js?v=r3-2027-01-01';
+import { backdropTexture } from './textures.js?v=r3-2027-01-01';
+import { SwayModel, VOLUMES_ML, CONDITIONS } from './natupy/model.js?v=r3-2027-01-01';
+import { DriveTracker } from './natupy/drive.js?v=r3-2027-01-01';
+import { MotionRig, ACTIVITIES, activityPlan } from './body/motion.js?v=r3-2027-01-01';
+import { buildChest, SCALE, THORAX_ORIGIN } from './body/chest.js?v=r3-2027-01-01';
+import { Trace } from './ui/trace.js?v=r3-2027-01-01';
 
 const app = document.getElementById('app');
 const loader = document.getElementById('loader');

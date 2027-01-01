@@ -5,7 +5,7 @@
 // Thorax frame: x = body's left, y = up, z = forward. Units m, s, rad.
 // Upstream: https://github.com/mino-minomushi/NatuPy  (c) るー, MIT.
 
-import { GRAVITY, AT_REST } from './model.js';
+import { GRAVITY, AT_REST } from './model.js?v=r3-2027-01-01';
 
 export const ARM_SWING_DEG = 62.0; // difference between the two upper arms that counts as 1
 

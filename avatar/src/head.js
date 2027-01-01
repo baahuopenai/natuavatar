@@ -7,8 +7,8 @@
 //
 //   +X right, +Y up, +Z forward (the direction the face looks).
 import * as THREE from 'three';
-import { gauss, smoothstep, mulberry32, blob } from './util.js';
-import { lipTexture } from './textures.js';
+import { gauss, smoothstep, mulberry32, blob } from './util.js?v=r3-2027-01-01';
+import { lipTexture } from './textures.js?v=r3-2027-01-01';
 
 export const RX = 0.632;
 export const RY = 0.905;

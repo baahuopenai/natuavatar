@@ -5,8 +5,8 @@
 // the matching part of the painted face, so the skin and the shading match
 // exactly, with the lashes drawn along its edge.
 import * as THREE from 'three';
-import { irisTexture } from './textures.js';
-import { EYE_X, EYE_Y, EYE_HALF_W, EYE_TOP, EYE_BOT } from './head.js';
+import { irisTexture } from './textures.js?v=r3-2027-01-01';
+import { EYE_X, EYE_Y, EYE_HALF_W, EYE_TOP, EYE_BOT } from './head.js?v=r3-2027-01-01';
 
 /** A disc bent to follow the curvature of the face. */
 function domedDisc(radius, surface, cx, cy, lift, segments = 48) {

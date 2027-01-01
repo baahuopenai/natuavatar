@@ -7,9 +7,9 @@
 // "loose" – long centre-parted hair (the breakfast photograph)
 // "bun"   – hair gathered into a high bun (the ear photograph)
 import * as THREE from 'three';
-import { sculptPoint } from './head.js';
-import { mulberry32, smoothstep } from './util.js';
-import { hairTexture } from './textures.js';
+import { sculptPoint } from './head.js?v=r3-2027-01-01';
+import { mulberry32, smoothstep } from './util.js?v=r3-2027-01-01';
+import { hairTexture } from './textures.js?v=r3-2027-01-01';
 
 const TAU = Math.PI * 2;
 const PART_GAP = 0.075; // the width of the parting at the front
